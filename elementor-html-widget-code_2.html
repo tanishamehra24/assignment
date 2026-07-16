@@ -1,0 +1,414 @@
+<style>
+
+  :root {
+    --bg-outer: #e6e5e8;
+    --bg-card: #f2f0f4;
+    --nav-pill: #141414;
+    --lime: #cdec3f;
+    --purple: #6b4fd6;
+    --purple-dark: #4a3b8f;
+    --ink: #121212;
+  }
+
+  * { box-sizing: border-box; }
+
+  body {
+    margin: 0;
+    background: var(--bg-outer);
+    font-family: 'Inter', sans-serif;
+    color: var(--ink);
+    display: flex;
+    justify-content: center;
+    padding: 24px;
+  }
+
+  .hero-card {
+    position: relative;
+    width: 100%;
+    max-width: 1400px;
+    background: var(--bg-card);
+    border-radius: 28px;
+    overflow: hidden;
+    padding: 36px 48px 0;
+    min-height: 620px;
+    isolation: isolate;
+  }
+
+  /* radial purple glow behind bottle */
+  .hero-card::before {
+    content: '';
+    position: absolute;
+    top: 8%;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 640px;
+    height: 640px;
+    background: radial-gradient(circle, rgba(139,110,224,0.35) 0%, rgba(139,110,224,0.12) 45%, rgba(139,110,224,0) 70%);
+    pointer-events: none;
+  }
+
+  /* ---------- Header ---------- */
+  .site-header {
+    position: relative;
+    z-index: 5;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+
+  .logo {
+    font-family: 'Inter', sans-serif;
+    font-weight: 800;
+    font-style: italic;
+    font-size: 26px;
+    letter-spacing: -0.5px;
+  }
+
+  .nav-pill {
+    background: var(--nav-pill);
+    border-radius: 40px;
+    padding: 10px 8px;
+    display: flex;
+    align-items: center;
+    gap: 4px;
+  }
+  .nav-pill a {
+    color: #d8d8d8;
+    text-decoration: none;
+    font-size: 13px;
+    font-weight: 600;
+    padding: 8px 16px;
+    border-radius: 30px;
+  }
+  .nav-pill a:first-child {
+    background: rgba(255,255,255,0.12);
+    color: #fff;
+  }
+
+  .header-right {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+  .cart-label { font-size: 13px; font-weight: 600; }
+  .cart-btn {
+    width: 40px; height: 40px;
+    background: var(--lime);
+    border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 15px;
+  }
+
+  /* ---------- Hero body ---------- */
+  .hero-body {
+    position: relative;
+    z-index: 3;
+    display: grid;
+    grid-template-columns: 1fr 1.1fr 1fr;
+    align-items: center;
+    min-height: 520px;
+  }
+
+  .hero-left { padding-bottom: 40px; }
+
+  .eyebrow {
+    display: flex; align-items: center; gap: 8px;
+    font-size: 12px; font-weight: 700; letter-spacing: 0.5px;
+    margin-bottom: 18px;
+  }
+  .eyebrow .pill {
+    background: var(--purple);
+    color: #fff;
+    padding: 5px 14px;
+    border-radius: 30px;
+    font-size: 11px;
+  }
+
+  .headline {
+    font-family: 'Archivo Black', sans-serif;
+    font-size: clamp(38px, 5.2vw, 64px);
+    line-height: 0.92;
+    letter-spacing: -1px;
+    margin: 0;
+    text-transform: uppercase;
+  }
+
+  .bottle-stage {
+    position: relative;
+    height: 560px;
+    max-height: 560px;
+    overflow: hidden;
+  }
+  .bottle-canvas-wrap {
+    position: absolute;
+    top: 0; left: 0; right: 0; bottom: 0;
+    width: 100%;
+    height: 560px;
+    max-height: 100%;
+    cursor: grab;
+    overflow: hidden;
+  }
+  .bottle-canvas-wrap:active { cursor: grabbing; }
+  .bottle-canvas-wrap canvas { display: block !important; width: 100% !important; height: 100% !important; max-height: 100% !important; touch-action: none; }
+
+  .hero-right {
+    padding-bottom: 40px;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 26px;
+  }
+
+  .hero-right p {
+    font-size: 19px;
+    font-weight: 700;
+    line-height: 1.3;
+    margin: 0;
+    max-width: 260px;
+  }
+  .hero-right p em {
+    font-family: 'Playfair Display', serif;
+    font-style: italic;
+    font-weight: 500;
+  }
+
+  .cta-row { display: flex; align-items: center; gap: 10px; }
+  .cta-btn {
+    background: var(--nav-pill);
+    color: #fff;
+    border: none;
+    padding: 15px 26px;
+    border-radius: 40px;
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 0.5px;
+    cursor: pointer;
+  }
+  .cta-arrow {
+    width: 42px; height: 42px;
+    background: var(--purple);
+    border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    color: #fff;
+    font-size: 16px;
+  }
+
+  /* ---------- Responsive ---------- */
+  @media (max-width: 1024px) {
+    .hero-body { grid-template-columns: 1fr; text-align: center; }
+    .hero-left, .hero-right { align-items: center; padding-bottom: 0; }
+    .hero-right p { max-width: 100%; }
+    .eyebrow { justify-content: center; }
+    .bottle-stage { height: 420px; max-height: 420px; order: -1; }
+    .bottle-canvas-wrap { height: 420px; }
+    .cta-row { justify-content: center; }
+  }
+
+  @media (max-width: 640px) {
+    body { padding: 10px; }
+    .hero-card { padding: 20px 18px 0; border-radius: 20px; }
+    .nav-pill a { padding: 7px 10px; font-size: 11px; }
+    .nav-pill a:nth-child(3), .nav-pill a:nth-child(4) { display: none; } /* trim nav on very small screens */
+    .headline { font-size: 13vw; }
+    .bottle-stage { height: 320px; max-height: 320px; }
+    .bottle-canvas-wrap { height: 320px; }
+    .cart-label { display: none; }
+  }
+
+  @media (max-width: 360px) {
+    .logo { font-size: 20px; }
+    .nav-pill a { padding: 6px 8px; font-size: 10px; }
+  }
+
+</style>
+
+<div class="hero-card">
+
+  <header class="site-header">
+    <div class="logo">bolly</div>
+    <nav class="nav-pill">
+      <a href="#">Shop +</a>
+      <a href="#">About</a>
+      <a href="#">Blog</a>
+      <a href="#">Contact</a>
+    </nav>
+    <div class="header-right">
+      <span class="cart-label">Cart</span>
+      <div class="cart-btn">🛒</div>
+    </div>
+  </header>
+
+  <div class="hero-body">
+    <div class="hero-left">
+      <div class="eyebrow">
+        <span>FROM ROOT</span>
+        <span class="pill">TO SHINE</span>
+      </div>
+      <h1 class="headline">Knock<br>Out<br>Flakes</h1>
+    </div>
+
+    <div class="bottle-stage">
+      <div id="bottle-canvas-wrap" class="bottle-canvas-wrap"></div>
+    </div>
+
+    <div class="hero-right">
+      <p>Journey in to the <em>wonderful</em> world of shampoo</p>
+      <div class="cta-row">
+        <button class="cta-btn">EXPLORE MORE</button>
+        <div class="cta-arrow">↗</div>
+      </div>
+    </div>
+  </div>
+
+</div>
+
+<script src="https://unpkg.com/three@0.128.0/build/three.min.js"></script>
+<script src="https://unpkg.com/three@0.128.0/examples/js/controls/OrbitControls.js"></script>
+<script>
+(function () {
+  const wrap = document.getElementById('bottle-canvas-wrap');
+
+  const scene = new THREE.Scene();
+  scene.background = null;
+
+  const camera = new THREE.PerspectiveCamera(35, wrap.clientWidth / wrap.clientHeight, 0.1, 100);
+  camera.position.set(0, 0.05, 8.0);
+
+  const renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true });
+  renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+  renderer.setSize(wrap.clientWidth, wrap.clientHeight);
+  renderer.outputEncoding = THREE.sRGBEncoding;
+  wrap.appendChild(renderer.domElement);
+
+  scene.add(new THREE.AmbientLight(0xffffff, 0.55));
+  const key = new THREE.DirectionalLight(0xffffff, 1.1); key.position.set(3, 5, 4); scene.add(key);
+  const fill = new THREE.DirectionalLight(0xb9a6ff, 0.6); fill.position.set(-4, 1, 2); scene.add(fill);
+  const rim = new THREE.DirectionalLight(0xffffff, 0.8); rim.position.set(0, 3, -5); scene.add(rim);
+
+  function makeLabelTexture() {
+    const w = 2048, h = 1400;
+    const c = document.createElement('canvas');
+    c.width = w; c.height = h;
+    const ctx = c.getContext('2d');
+
+    const grad = ctx.createLinearGradient(0, 0, w, 0);
+    grad.addColorStop(0, '#3c2f74');
+    grad.addColorStop(0.5, '#5b46a8');
+    grad.addColorStop(1, '#382c70');
+    ctx.fillStyle = grad;
+    ctx.fillRect(0, 0, w, h);
+
+    const sheen = ctx.createLinearGradient(0, 0, 0, h);
+    sheen.addColorStop(0, 'rgba(255,255,255,0.10)');
+    sheen.addColorStop(0.5, 'rgba(255,255,255,0.0)');
+    sheen.addColorStop(1, 'rgba(0,0,0,0.15)');
+    ctx.fillStyle = sheen;
+    ctx.fillRect(0, 0, w, h);
+
+    const panelX = w * 0.30, panelW = w * 0.40;
+    ctx.save();
+    ctx.textAlign = 'center';
+
+    ctx.fillStyle = 'rgba(255,255,255,0.85)';
+    ctx.font = '600 26px Arial';
+    ctx.fillText('PERFORMANCE-DRIVEN', panelX + panelW / 2, h * 0.22);
+    ctx.fillText('HAIRCARE', panelX + panelW / 2, h * 0.26);
+
+    ctx.fillStyle = '#ffffff';
+    ctx.font = 'italic 900 190px Georgia';
+    ctx.fillText('bolly', panelX + panelW / 2, h * 0.46);
+
+    ctx.font = '500 90px Georgia';
+    ctx.fillText('Clarify', panelX + panelW / 2, h * 0.60);
+
+    ctx.font = '400 46px Arial';
+    ctx.fillStyle = 'rgba(255,255,255,0.9)';
+    ctx.fillText('Shampoo', panelX + panelW / 2, h * 0.655);
+
+    ctx.font = '400 22px Arial';
+    ctx.fillStyle = 'rgba(255,255,255,0.6)';
+    ctx.fillText('Menthol Fresh  •  Deep Cleanse', panelX + panelW / 2, h * 0.72);
+
+    ctx.restore();
+
+    const tex = new THREE.CanvasTexture(c);
+    tex.encoding = THREE.sRGBEncoding;
+    tex.wrapS = THREE.RepeatWrapping;
+    return tex;
+  }
+
+  const labelTexture = makeLabelTexture();
+
+  const bottle = new THREE.Group();
+  scene.add(bottle);
+
+  const profilePts = [
+    [0.00, -1.55], [0.62, -1.55], [0.74, -1.40], [0.78, -1.05],
+    [0.78, 0.65], [0.74, 0.95], [0.60, 1.05], [0.42, 1.10],
+    [0.42, 1.22], [0.30, 1.22], [0.30, 1.10],
+  ].map(p => new THREE.Vector2(p[0], p[1]));
+
+  const bodyGeo = new THREE.LatheGeometry(profilePts, 96);
+  const bodyMat = new THREE.MeshPhysicalMaterial({
+    map: labelTexture, roughness: 0.28, metalness: 0.05, clearcoat: 0.6, clearcoatRoughness: 0.25,
+  });
+  const body = new THREE.Mesh(bodyGeo, bodyMat);
+  body.rotation.y = Math.PI * 0.62;
+  bottle.add(body);
+
+  const whiteMat = new THREE.MeshPhysicalMaterial({ color: 0xf3f3f5, roughness: 0.35, clearcoat: 0.5 });
+
+  const collar = new THREE.Mesh(new THREE.CylinderGeometry(0.34, 0.34, 0.10, 48), whiteMat);
+  collar.position.y = 1.27; bottle.add(collar);
+
+  const pumpHead = new THREE.Mesh(new THREE.SphereGeometry(0.30, 32, 16, 0, Math.PI * 2, 0, Math.PI / 2), whiteMat);
+  pumpHead.position.y = 1.32; bottle.add(pumpHead);
+
+  const stem = new THREE.Mesh(new THREE.CylinderGeometry(0.06, 0.06, 0.55, 24), whiteMat);
+  stem.position.set(0, 1.60, 0.10); stem.rotation.x = Math.PI * 0.08; bottle.add(stem);
+
+  const nozzle = new THREE.Mesh(new THREE.CylinderGeometry(0.075, 0.075, 0.55, 24), whiteMat);
+  nozzle.rotation.z = Math.PI / 2; nozzle.position.set(-0.22, 1.86, 0.28); bottle.add(nozzle);
+
+  const nozzleTip = new THREE.Mesh(new THREE.SphereGeometry(0.085, 20, 20), whiteMat);
+  nozzleTip.position.set(-0.50, 1.86, 0.28); bottle.add(nozzleTip);
+
+  const shadow = new THREE.Mesh(
+    new THREE.CircleGeometry(1.15, 48),
+    new THREE.MeshBasicMaterial({ color: 0x000000, transparent: true, opacity: 0.18 })
+  );
+  shadow.rotation.x = -Math.PI / 2; shadow.position.y = -1.56; scene.add(shadow);
+
+  bottle.scale.set(1.1, 1.1, 1.1);
+  bottle.position.y = -0.05;
+
+  const controls = new THREE.OrbitControls(camera, renderer.domElement);
+  controls.enableZoom = false;
+  controls.enablePan = false;
+  controls.enableDamping = true;
+  controls.dampingFactor = 0.08;
+  controls.rotateSpeed = 0.6;
+  controls.minPolarAngle = Math.PI * 0.28;
+  controls.maxPolarAngle = Math.PI * 0.62;
+  controls.autoRotate = true;
+  controls.autoRotateSpeed = 1.1;
+  controls.target.set(0, 0.0, 0);
+  controls.domElement.addEventListener('pointerdown', () => { controls.autoRotate = false; });
+
+  function onResize() {
+    const w = wrap.clientWidth, h = wrap.clientHeight;
+    if (w === 0 || h === 0) return;
+    camera.aspect = w / h;
+    camera.updateProjectionMatrix();
+    renderer.setSize(w, h);
+  }
+  new ResizeObserver(onResize).observe(wrap);
+
+  function animate() {
+    requestAnimationFrame(animate);
+    controls.update();
+    renderer.render(scene, camera);
+  }
+  animate();
+})();
+</script>
